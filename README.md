@@ -1,174 +1,91 @@
-📊 Logistic Regression: Bank Subscription Prediction
-🔍 Overview
+📊 **Logistic Regression: Bank Subscription Prediction**
 
-This project analyzes the probability of a customer subscribing to a bank term deposit using Logistic Regression.
-
+🔍 **Overview**  
+This project analyzes the probability of a customer subscribing to a bank term deposit using Logistic Regression.  
 The goal is to model classification probabilities and understand how customer attributes influence subscription outcomes.
 
 This is an academic machine learning project focusing on model evaluation and diagnostics, not a production deployment.
 
-📁 Dataset
-
+📁 **Dataset**  
 The dataset contains customer information collected during a bank marketing campaign.
 
-Features include:
+The dataset includes variables such as:
 
-age – Customer age
+age – Customer age  
+job – Type of job  
+marital – Marital status  
+education – Education level  
+balance – Account balance  
+housing – Housing loan status  
+loan – Personal loan status  
+contact – Communication type  
+campaign – Number of marketing contacts  
 
-job – Type of job
-
-marital – Marital status
-
-education – Education level
-
-balance – Account balance
-
-housing – Housing loan status
-
-loan – Personal loan status
-
-contact – Communication type
-
-campaign – Number of marketing contacts
-
-Target Variable
+**Target Variable**
 
 subscribed
 
 Values:
 
-yes → Customer subscribed to the term deposit
-
-no → Customer did not subscribe
+yes → Customer subscribed to the term deposit  
+no → Customer did not subscribe  
 
 The dataset originally contains class imbalance, where the number of non-subscribers is significantly larger than subscribers.
 
-🧠 Methodology
-Logistic Regression Classification
+🧠 **Methodology**
 
-Logistic regression was used to estimate the probability of customer subscription.
+Logistic Regression Classification  
+Train–test split for validation  
+Handling class imbalance using upsampling  
+Model evaluation using classification metrics, ROC curve, and AUC score  
 
-Train–Test Split
-
-The dataset was divided into:
-
-70% Training Data
-
-30% Testing Data
-
-Class Imbalance Handling
-
-Since the dataset contained more "no" responses, upsampling of the minority class was applied to balance the dataset before training.
-
-Logistic Regression Equation
+**Logistic Regression Equation**
 
 P(Y=1) = 1 / (1 + e^-(β₀ + β₁X₁ + β₂X₂ + ... + βₙXₙ))
 
-Where:
+🔍 **Model Diagnostics**
 
-Y = subscription outcome
+The following evaluation techniques were used to assess model performance.
 
-X = predictor variables
+📊 **Confusion Matrix**  
+Actual vs predicted classifications were compared to identify True Positives, True Negatives, False Positives, and False Negatives.
 
-β = model coefficients
+📈 **Classification Metrics**  
+Accuracy, Precision, Recall, and F1 Score were calculated to evaluate model performance.
 
-The sigmoid function converts the linear combination of predictors into probabilities between 0 and 1.
+📉 **ROC Curve**  
+The Receiver Operating Characteristic (ROC) curve was plotted to analyze the trade-off between True Positive Rate and False Positive Rate at different thresholds.
 
-🔍 Model Diagnostics
+📊 **AUC Score**  
+Area Under the Curve (AUC) was used to measure the model’s ability to distinguish between subscribers and non-subscribers.
 
-The following evaluation techniques were used to assess the model performance.
+📌 **Results**
 
-📊 Confusion Matrix
+✅ Logistic Regression successfully classified customer subscription outcomes  
+📊 Balanced dataset improved detection of the minority class  
+📈 ROC curve indicated strong classification capability  
+📉 AUC score demonstrated good separability between subscriber and non-subscriber classes
 
-A confusion matrix compares actual vs predicted classifications.
+⚠️ **Limitations**
 
-	Predicted Yes	Predicted No
-Actual Yes	True Positive	False Negative
-Actual No	False Positive	True Negative
+Logistic regression assumes a linear relationship between predictors and log-odds  
+Model performance depends heavily on feature quality  
+Categorical encoding choices may influence results  
+Upsampling duplicates observations, which may introduce slight bias  
 
-This helps evaluate the model’s classification accuracy and error types.
+🔮 **Future Work**
 
-📈 Classification Metrics
+Apply regularization techniques (L1/L2) to improve generalization  
+Perform feature selection and feature importance analysis  
+Compare performance with other classification algorithms such as Random Forest and Gradient Boosting  
+Deploy the model using Streamlit or Flask  
 
-The model performance was evaluated using:
+🛠️ **Tools Used**
 
-Accuracy
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
 
-Precision
+🧾 **Final Note**
 
-Recall
-
-F1 Score
-
-These metrics help understand how well the model identifies customers who actually subscribe.
-
-📉 ROC Curve
-
-The Receiver Operating Characteristic (ROC) curve plots:
-
-True Positive Rate
-
-False Positive Rate
-
-It shows how the classifier performs at different probability thresholds.
-
-📊 AUC Score
-
-The Area Under the ROC Curve (AUC) measures the model’s ability to distinguish between subscribers and non-subscribers.
-
-AUC close to 1 → strong classification model
-
-AUC near 0.5 → random classifier
-
-📌 Results
-
-✅ Logistic Regression successfully classified customer subscription outcomes
-📊 Balanced dataset improved detection of minority class
-📈 ROC curve demonstrated good classification performance
-📉 AUC score indicated strong separability between subscriber and non-subscriber classes
-
-⚠️ Limitations
-
-Logistic regression assumes a linear relationship between predictors and log-odds
-
-Model performance depends heavily on feature quality
-
-Some categorical features may require better encoding or grouping
-
-Upsampling duplicates observations, which may introduce slight bias
-
-🔮 Future Work
-
-Apply regularization techniques (L1/L2) to improve generalization
-
-Perform feature selection and importance analysis
-
-Compare performance with other classification models:
-
-Random Forest
-
-Gradient Boosting
-
-Support Vector Machines
-
-Deploy the model using Streamlit or Flask
-
-🛠️ Tools Used
-
-Python
-
-Pandas
-
-NumPy
-
-Matplotlib
-
-Seaborn
-
-Scikit-learn
-
-🧾 Final Note
-
-This project demonstrates the complete machine learning workflow for a classification problem, including preprocessing, handling class imbalance, model training, and evaluation using ROC–AUC and classification metrics.
+This project demonstrates a complete machine learning workflow for a classification problem, including preprocessing, handling class imbalance, model training, and evaluation using ROC–AUC and classification metrics.
 
 It emphasizes understanding model behavior and evaluation rather than simply fitting a classifier.
